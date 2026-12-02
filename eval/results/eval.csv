@@ -1,0 +1,138 @@
+id,question,expected_route,predicted_route,route_correct,correct,latency_s,llm_calls,attempts,sql,notes,answer
+dq01,What were the total sales in 2017?,data_query,data_query,True,True,84.4,3,1,"SELECT SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" WHERE strftime('%Y', o.""order_date"") = '2017'",,"The total sales in 2017 were 733215.26 dollars.
+
+- total_sales: 733215.26"
+dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,16.1,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment""",,"Los clientes se distribuyen de la siguiente manera en cada segmento:
+
+- Consumer: 409 clientes
+- Corporate: 236 clientes
+- Home Office: 148 clientes"
+dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,28.5,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers with a total profit of $55,617.82
+- sub_category: Phones with a total profit of $44,515.73
+- sub_category: Accessories with a total profit of $41,936.64"
+dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,18.5,3,1,"SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region"" ORDER BY num_orders DESC",,"The orders shipped with Same Day were distributed across the following regions:
+- West: 89 orders
+- East: 74 orders
+- Central: 62 orders
+- South: 39 orders"
+dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,28.2,3,1,"SELECT p.""product_name"", SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"La venta más alta en la categoría tecnología fue el producto Canon imageCLASS 2200 Advanced Copier con ventas totales de $61,599.82.
+
+- Canon imageCLASS 2200 Advanced Copier"
+dq06,How many orders were placed in each year?,data_query,data_query,True,True,19.0,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"The orders data shows the following breakdown by year:
+- In 2014, 969 orders were placed.
+- In 2015, 1038 orders were placed.
+- In 2016, 1315 orders were placed.
+- In 2017, 1687 orders were placed."
+dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,28.6,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""orders"" o JOIN ""order_items"" oi ON o.""order_id"" = oi.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City: 256368.16
+- Los Angeles: 175851.34
+- Seattle: 119540.74
+- San Francisco: 112669.09
+- Philadelphia: 109077.01"
+dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,30.0,3,1,"SELECT c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are:
+- Chloris Kastensmidt, with 13 orders
+- Erin Ashbrook, with 13 orders
+- Emily Phan, with 17 orders
+- Joel Eaton, with 13 orders
+- Noel Staavos, with 13 orders
+- Patrick Gardner, with 13 orders
+- Sally Hughsby, with 13 orders
+- Zuschuss Carroll, with 13 orders"
+dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,16.2,3,1,"SELECT SUM(""profit"") AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.5",,"The total profit of order lines with a 50% or more discount was:
+-97065.48"
+dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,18.5,3,1,"SELECT COUNT(*) AS num_orders FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"La consulta no encontró datos que cumplan con la pregunta. 
+
+Puede reformular la pregunta para que coincida con los datos disponibles. Por ejemplo, podría preguntar cuántos pedidos tardaron más de 5 días en ser recibidos."
+co01,What does profit margin mean?,concept,concept,True,True,12.4,2,0,,,"Profit margin means the share of sales that is profit, expressed as a percentage. It is calculated by dividing the sum of profits by the sum of sales, and then multiplying by 100. This comes from the ""order_items"" table of the Superstore database.
+
+Example question: What is the profit margin of each sub-category?"
+co02,¿Qué es el modo de envío?,concept,concept,True,True,13.6,2,0,,,"El modo de envío, también conocido como método de envío, es el tipo de entrega que se utiliza para una orden. Hay cuatro tipos de modos: Same Day, First Class, Second Class y Standard Class (el más lento y más usado).
+
+Se calcula en la columna ""ship_mode"" de la tabla ""orders"". 
+
+¿Cuántos pedidos fueron enviados con cada modo de envío?"
+co03,How is the average order value calculated?,concept,concept,True,True,15.5,2,0,,,"The average order value (AOV) is calculated by summing up the total sales of order items and then dividing that sum by the number of distinct orders.
+
+It comes from the calculation: SUM(""sales"") of ""order_items"" divided by the number of distinct orders (COUNT(DISTINCT ""order_id"")).
+
+Example question: What is the average order value in the West region?"
+co04,¿Qué significa segmento de cliente?,concept,concept,True,False,19.0,2,0,,"missing keywords: [['Consumer'], ['Corporate'], ['Home Office']]","El segmento de cliente, también conocido como segmento, tipo de cliente, es la categoría de cliente. Existen tres segmentos: Consumidor (individuos), Corporativo (empresas) y Oficina en Casa (pequeñas empresas de oficina en casa).
+
+Cómo se calcula: la columna ""segmento"" en la tabla ""clientes"". Se unen ""clientes"" con ""pedidos"" por ""id_cliente"" para obtener las ventas por segmento.
+
+Ejemplo de pregunta: ¿Cuál es el segmento que genera más beneficio?"
+co05,What does a negative profit mean?,concept,concept,True,True,12.0,2,0,,,"A negative profit means the product or the sale resulted in a loss, where the cost of the product exceeded the revenue generated from the sale.
+It is calculated from the ""profit"" column in the ""order_items"" table."
+re01,Give me a general report of how the business is doing.,report,report,True,False,58.3,2,0,,missing keywords: [['Canon imageCLASS 2200']],"## Sales
+1. The total sales for the business is $2,297,200.86, with an average order value of $458.61 and an average of 37,873 units sold per order.
+
+## Shipments
+1. The Standard Class ship mode is the most frequently used, with 2,994 orders, followed by Second Class with 964 orders.
+2. The ship mode with the fastest average delivery time is the Same Day mode, with an average of 0 days and a maximum of 1 day.
+3. The longest average delivery time is observed in the Standard Class mode, with an average of 5 days and a maximum of 7 days.
+
+## Profit
+1. The total profit for the business is $286,397.02, with a profit margin percentage of 12.5%.
+2. The sub-category of Copiers is the most profitable, generating a total profit of $55,617.82 with a profit margin of 37.2%.
+3. The sub-category of Tables is the least profitable, generating a total loss of $17,725.48 with a loss margin of -8.6%.
+
+## Key takeaway
+The business is profitable but faces significant challenges with the profitability of certain sub-categories, particularly those related to Tables and Bookcases, which are losing money."
+re02,Dame un resumen de tecnología en la región este,report,report,True,True,39.8,2,0,,,"## Sales
+1. Se vendieron 1942 unidades de productos en la región Este.
+2. El producto Canon imageCLASS 2200 Advanced Copier fue el más vendido con una facturación de 30099.91.
+3. La cantidad de pedidos por modalidad de envío fue de 443 pedidos.
+
+## Shipments
+1. La modalidad de envío Standard Class fue la que realizó más pedidos con 264.
+2. La modalidad de envío First Class fue la que llevó a cabo el envío en menor tiempo promedio (2.2 días).
+3. La modalidad de envío Same Day fue la que realizó envíos en el menor tiempo (0 días).
+
+## Profit
+1. La región Este generó un total de 47462.04 en beneficio.
+2. Los sub-categorías de Copiadoras y Teléfonos fueron las más beneficiosas con un 32.0% y 12.2% respectivamente.
+3. Los sub-categorías de Máquinas y Accesorios generaron pérdidas con un 10.5% y 24.9% respectivamente.
+
+### Key takeaway
+La región Este es una fuente clave para el beneficio de Superstore, especialmente en sub-categorías como Copiadoras y Teléfonos."
+re03,Overview of office supplies in the Central region,report,report,True,True,37.2,2,0,,,"## Sales
+In the Central region, the office supplies category generated the highest sales with a total of 167026.42, primarily driven by Ibico EPK-21 Electric Binding System and GBC Ibimaster 500 Manual ProClick Binding System.
+
+## Shipments
+In the Central region, shipments were primarily conducted via Standard Class shipping, which handled 544 orders with an average delivery time of 5.0 days. The same day shipping option was utilized for only 48 orders, with an average delivery time of 0.0 days.
+
+## Profit
+In the Central region, the office supplies category saw the highest profit with a total of 8879.98, reflecting a profit margin of 5.3%. The least profitable sub-categories were Appliances, Binders, and Supplies, with profits of -2638.62, -1043.64, and -661.89 respectively.
+
+## Key takeaway
+The Central region's office supplies sub-category is the most profitable segment, emphasizing the importance of maintaining and enhancing this product line for further growth."
+re04,Hazme un informe de la categoría muebles,report,report,True,True,42.4,2,0,,,"## Sales
+1. Las ventas totales suman 741,999.80 USD.
+2. Los productos HON 5400 Series Task Chairs for Big and Tall y Riverside Palais Royal Lawyers Bookcase son los más vendidos con ventas totales de 21,870.58 y 15,610.97 USD respectivamente.
+3. Los productos con los mejores rendimientos por venta son las entregas a través de la modalidad de envío Standard Class con un promedio de 5 días para la entrega.
+
+## Shipments
+1. La modalidad de envío Standard Class es la más utilizada con 1,040 pedidos.
+2. La modalidad de envío First Class es la más rápida, con un promedio de 2.1 días para la entrega.
+3. La modalidad de envío Same Day es la más rápida, con un promedio de 0.0 días para la entrega.
+
+## Profit
+1. La ganancia total es de 18,451.27 USD.
+2. La sub-categoría de Sillas es la más profitable con una ganancia total de 26,590.17 USD.
+3. La sub-categoría de Mesas es la menos profitable con una pérdida total de 17,725.48 USD.
+
+### Key takeaway
+La sub-categoría de Sillas es la más profitable en la empresa, lo que sugiere que podría ser una buena idea enfocarse en este segmento para mejorar los resultados financieros."
+re05,Report on the South region,report,report,True,True,31.7,2,0,,,"## Sales
+The sales in the South region totalled 391,721.91, with an average order value of 476.55. The top-selling product in the South region is the ""Cisco TelePresence System EX90 Videoconferencing Unit"" with sales of 22,638.48.
+
+## Shipments
+Orders in the South region were distributed across different shipping modes. The most orders were shipped via Standard Class (495 orders), followed by Second Class (164 orders), First Class (124 orders), and Same Day (39 orders).
+
+## Profit
+The total profit in the South region was 4,674.94, with a profit margin percentage of 11.9%. The most profitable sub-category is ""Phones"" with a total profit of 10,767.28, while ""Tables"" is the least profitable with a total loss of 4,623.06.
+
+## Key takeaway
+The South region is performing well with a positive profit margin, but there is significant underperformance in the ""Tables"" category, which is causing a loss for the region."

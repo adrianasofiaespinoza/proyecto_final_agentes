@@ -1,0 +1,315 @@
+[
+  {
+    "id": "dq01",
+    "question": "What were the total sales in 2017?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT ROUND(SUM(oi.\"sales\"), 2) AS total_sales FROM \"order_items\" oi JOIN \"orders\" o ON oi.\"order_id\" = o.\"order_id\" WHERE strftime('%Y', o.\"order_date\") = '2017'",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq02",
+    "question": "¿Cuántos clientes hay en cada segmento?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT \"segment\", COUNT(*) AS num_customers FROM \"customers\" GROUP BY \"segment\"",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq03",
+    "question": "Which 3 sub-categories have the highest total profit?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT p.\"sub_category\" FROM \"order_items\" oi JOIN \"orders\" o ON oi.\"order_id\" = o.\"order_id\" JOIN \"products\" p ON oi.\"product_key\" = p.\"product_key\" GROUP BY p.\"sub_category\" ORDER BY SUM(oi.\"profit\") DESC LIMIT 3",
+    "grading": "result rows must match expected_sql output",
+    "ordered": true
+  },
+  {
+    "id": "dq04",
+    "question": "How many orders were shipped with Same Day in each region?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT \"region\", COUNT(*) AS num_orders FROM \"orders\" WHERE \"ship_mode\" = 'Same Day' GROUP BY \"region\"",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq05",
+    "question": "¿Qué producto tuvo las mayores ventas en la categoría tecnología?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT p.\"product_name\" FROM \"order_items\" oi JOIN \"orders\" o ON oi.\"order_id\" = o.\"order_id\" JOIN \"products\" p ON oi.\"product_key\" = p.\"product_key\" WHERE p.\"category\" = 'Technology' GROUP BY p.\"product_key\", p.\"product_name\" ORDER BY SUM(oi.\"sales\") DESC LIMIT 1",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq06",
+    "question": "How many orders were placed in each year?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT COUNT(*) AS num_orders FROM \"orders\" GROUP BY strftime('%Y', \"order_date\")",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq07",
+    "question": "¿Cuáles son las 5 ciudades con más ventas?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT o.\"city\" FROM \"order_items\" oi JOIN \"orders\" o ON oi.\"order_id\" = o.\"order_id\" GROUP BY o.\"city\" ORDER BY SUM(oi.\"sales\") DESC LIMIT 5",
+    "grading": "result rows must match expected_sql output",
+    "ordered": true
+  },
+  {
+    "id": "dq08",
+    "question": "Which customers placed more than 12 orders?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT c.\"customer_name\" FROM \"customers\" c JOIN \"orders\" o ON c.\"customer_id\" = o.\"customer_id\" GROUP BY c.\"customer_id\", c.\"customer_name\" HAVING COUNT(DISTINCT o.\"order_id\") > 12",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq09",
+    "question": "What was the total profit of order lines with a discount of 50% or more?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT ROUND(SUM(\"profit\"), 2) AS total_profit FROM \"order_items\" WHERE \"discount\" >= 0.5",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "dq10",
+    "question": "¿Cuántos pedidos tardaron más de 5 días en enviarse?",
+    "expected_route": "data_query",
+    "expected_sql": "SELECT COUNT(*) AS num_orders FROM \"orders\" WHERE julianday(\"ship_date\") - julianday(\"order_date\") > 5",
+    "grading": "result rows must match expected_sql output"
+  },
+  {
+    "id": "co01",
+    "question": "What does profit margin mean?",
+    "expected_route": "concept",
+    "criteria": {
+      "keywords": [
+        [
+          "profit"
+        ],
+        [
+          "sales"
+        ],
+        [
+          "%",
+          "percent",
+          "percentage",
+          "porcentaje"
+        ]
+      ]
+    },
+    "grading": "route must be concept and every keyword group must appear in the answer"
+  },
+  {
+    "id": "co02",
+    "question": "¿Qué es el modo de envío?",
+    "expected_route": "concept",
+    "criteria": {
+      "keywords": [
+        [
+          "ship_mode"
+        ],
+        [
+          "Same Day",
+          "Standard Class",
+          "First Class",
+          "Second Class"
+        ]
+      ]
+    },
+    "grading": "route must be concept and every keyword group must appear in the answer"
+  },
+  {
+    "id": "co03",
+    "question": "How is the average order value calculated?",
+    "expected_route": "concept",
+    "criteria": {
+      "keywords": [
+        [
+          "sales"
+        ],
+        [
+          "order_id",
+          "number of orders",
+          "distinct orders"
+        ]
+      ]
+    },
+    "grading": "route must be concept and every keyword group must appear in the answer"
+  },
+  {
+    "id": "co04",
+    "question": "¿Qué significa segmento de cliente?",
+    "expected_route": "concept",
+    "criteria": {
+      "keywords": [
+        [
+          "Consumer"
+        ],
+        [
+          "Corporate"
+        ],
+        [
+          "Home Office"
+        ]
+      ]
+    },
+    "grading": "route must be concept and every keyword group must appear in the answer"
+  },
+  {
+    "id": "co05",
+    "question": "What does a negative profit mean?",
+    "expected_route": "concept",
+    "criteria": {
+      "keywords": [
+        [
+          "loss"
+        ]
+      ]
+    },
+    "grading": "route must be concept and every keyword group must appear in the answer"
+  },
+  {
+    "id": "re01",
+    "question": "Give me a general report of how the business is doing.",
+    "expected_route": "report",
+    "criteria": {
+      "filters": {
+        "category": null,
+        "region": null
+      },
+      "keywords": [
+        [
+          "Sales",
+          "Ventas"
+        ],
+        [
+          "Shipments",
+          "Envíos"
+        ],
+        [
+          "Profit",
+          "Ganancias",
+          "Ganancia"
+        ],
+        [
+          "Canon imageCLASS 2200"
+        ]
+      ]
+    },
+    "grading": "route and filters must be right; every keyword group must appear in the report"
+  },
+  {
+    "id": "re02",
+    "question": "Dame un resumen de tecnología en la región este",
+    "expected_route": "report",
+    "criteria": {
+      "filters": {
+        "category": "Technology",
+        "region": "East"
+      },
+      "keywords": [
+        [
+          "Sales",
+          "Ventas"
+        ],
+        [
+          "Shipments",
+          "Envíos"
+        ],
+        [
+          "Profit",
+          "Ganancias",
+          "Ganancia"
+        ],
+        [
+          "Canon imageCLASS 2200"
+        ]
+      ]
+    },
+    "grading": "route and filters must be right; every keyword group must appear in the report"
+  },
+  {
+    "id": "re03",
+    "question": "Overview of office supplies in the Central region",
+    "expected_route": "report",
+    "criteria": {
+      "filters": {
+        "category": "Office Supplies",
+        "region": "Central"
+      },
+      "keywords": [
+        [
+          "Sales",
+          "Ventas"
+        ],
+        [
+          "Shipments",
+          "Envíos"
+        ],
+        [
+          "Profit",
+          "Ganancias",
+          "Ganancia"
+        ],
+        [
+          "Ibico EPK-21"
+        ]
+      ]
+    },
+    "grading": "route and filters must be right; every keyword group must appear in the report"
+  },
+  {
+    "id": "re04",
+    "question": "Hazme un informe de la categoría muebles",
+    "expected_route": "report",
+    "criteria": {
+      "filters": {
+        "category": "Furniture",
+        "region": null
+      },
+      "keywords": [
+        [
+          "Sales",
+          "Ventas"
+        ],
+        [
+          "Shipments",
+          "Envíos"
+        ],
+        [
+          "Profit",
+          "Ganancias",
+          "Ganancia"
+        ],
+        [
+          "HON 5400"
+        ]
+      ]
+    },
+    "grading": "route and filters must be right; every keyword group must appear in the report"
+  },
+  {
+    "id": "re05",
+    "question": "Report on the South region",
+    "expected_route": "report",
+    "criteria": {
+      "filters": {
+        "category": null,
+        "region": "South"
+      },
+      "keywords": [
+        [
+          "Sales",
+          "Ventas"
+        ],
+        [
+          "Shipments",
+          "Envíos"
+        ],
+        [
+          "Profit",
+          "Ganancias",
+          "Ganancia"
+        ],
+        [
+          "Cisco TelePresence"
+        ]
+      ]
+    },
+    "grading": "route and filters must be right; every keyword group must appear in the report"
+  }
+]

@@ -1,0 +1,13 @@
+# Kaggle credentials: never commit them
+kaggle.json
+.kaggle/
+
+# Raw downloaded data (rebuild with scripts/download_data.sh)
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+
+# Instructions for the coding assistant (kept local)
+CLAUDE.md

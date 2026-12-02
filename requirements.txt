@@ -1,0 +1,11 @@
+langchain>=0.3
+langchain-core>=0.3
+langchain-ollama>=0.2
+langgraph>=0.2
+langchain-chroma>=0.1
+chromadb>=0.5
+pydantic>=2.0
+streamlit>=1.30
+pandas>=2.0
+kaggle>=1.6
+six  # needed by the kaggle CLI 2.2.x, which does not declare it
