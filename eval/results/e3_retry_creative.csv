@@ -1,0 +1,284 @@
+variant,run,id,question,expected_route,predicted_route,route_correct,correct,latency_s,llm_calls,attempts,sql,notes,answer
+with_retry,1,dq01,What were the total sales in 2017?,data_query,data_query,True,True,23.8,3,1,"SELECT ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" WHERE strftime('%Y', o.""order_date"") = '2017'",,"The total sales in 2017 were $73,3215.26.
+
+- total_sales: 733215.26"
+with_retry,1,dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,14.8,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment""",,"El resultado indica que hay clientes en cada segmento de la siguiente manera:
+
+- Consumer: 409 clientes
+- Corporate: 236 clientes
+- Home Office: 148 clientes"
+with_retry,1,dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,25.7,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers with a total profit of $55,617.82
+- sub_category: Phones with a total profit of $44,515.73
+- sub_category: Accessories with a total profit of $41,936.64"
+with_retry,1,dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,21.4,3,1,"SELECT o.""region"", COUNT(*) AS num_orders FROM ""orders"" o WHERE o.""ship_mode"" = 'Same Day' GROUP BY o.""region"" ORDER BY num_orders DESC",,"The SQL query ran successfully and here are the results for the orders shipped with Same Day in each region:
+
+- region: West, num_orders: 89
+- region: East, num_orders: 74
+- region: Central, num_orders: 62
+- region: South, num_orders: 39"
+with_retry,1,dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,32.5,3,1,"SELECT p.""product_name"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"El producto que tuvo las mayores ventas en la categoría tecnología fue la Canon imageCLASS 2200 Advanced Copier con ventas de $61,599.82.
+
+- Canon imageCLASS 2200 Advanced Copier"
+with_retry,1,dq06,How many orders were placed in each year?,data_query,data_query,True,True,21.0,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"The orders were distributed across these years:
+- In 2014, there were 969 orders.
+- In 2015, there were 1038 orders.
+- In 2016, there were 1315 orders.
+- In 2017, there were 1687 orders."
+with_retry,1,dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,30.5,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""orders"" o JOIN ""order_items"" oi ON o.""order_id"" = oi.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City: 256368.16 USD
+- Los Angeles: 175851.34 USD
+- Seattle: 119540.74 USD
+- San Francisco: 112669.09 USD
+- Philadelphia: 109077.01 USD"
+with_retry,1,dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,32.9,3,1,"SELECT c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are:
+- Chloris Kastensmidt with 13 orders
+- Erin Ashbrook with 13 orders
+- Emily Phan with 17 orders
+- Joel Eaton with 13 orders
+- Noel Staavos with 13 orders
+- Patrick Gardner with 13 orders
+- Sally Hughsby with 13 orders
+- Zuschuss Carroll with 13 orders"
+with_retry,1,dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,18.7,3,1,"SELECT ROUND(SUM(""profit""), 2) AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.5",,"The total profit for order lines with a discount of 50% or more was a loss of $97,065.48."
+with_retry,1,dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,19.3,3,1,"SELECT COUNT(*) AS num_orders FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"El número de pedidos que tardaron más de 5 días en enviarse es de 904.
+
+No hay datos que no cumplan con la consulta."
+without_retry,1,dq01,What were the total sales in 2017?,data_query,data_query,True,True,27.3,3,1,"SELECT SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" WHERE strftime('%Y', o.""order_date"") = '2017'",,"The total sales in 2017 were $73,3215.26.
+
+- total_sales: $73,3215.26"
+without_retry,1,dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,20.4,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment""",,"El resultado de la consulta indica cuántos clientes hay en cada segmento del cliente de la compañía Superstore. Aquí tienes la información:
+
+- Consumer: 409 clientes
+- Corporate: 236 clientes
+- Home Office: 148 clientes"
+without_retry,1,dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,32.9,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers, total_profit: 55617.82
+- sub_category: Phones, total_profit: 44515.73
+- sub_category: Accessories, total_profit: 41936.64"
+without_retry,1,dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,23.0,3,1,"SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region""",,"The SQL query successfully grouped the orders by region where the shipping mode was 'Same Day' and counted the number of orders in each region. Here are the results:
+
+- Central: 62 orders
+- East: 74 orders
+- South: 39 orders
+- West: 89 orders"
+without_retry,1,dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,37.4,3,1,"SELECT p.""product_name"", SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"El producto que tuvo las mayores ventas en la categoría tecnología fue la impresora Canon imageCLASS 2200 Advanced Copier con un total de 61599.82 dólares.
+
+- Canon imageCLASS 2200 Advanced Copier"
+without_retry,1,dq06,How many orders were placed in each year?,data_query,data_query,True,True,25.6,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"The question could not be answered directly with the provided SQL query result as there are no errors and the result matches the query. Here are the number of orders placed in each year:
+
+- 2014: 969 orders
+- 2015: 1038 orders
+- 2016: 1315 orders
+- 2017: 1687 orders"
+without_retry,1,dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,37.3,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City: 256368.16 USD
+- Los Angeles: 175851.34 USD
+- Seattle: 119540.74 USD
+- San Francisco: 112669.09 USD
+- Philadelphia: 109077.01 USD"
+without_retry,1,dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,42.8,3,1,"SELECT c.""customer_id"", c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are:
+- CK-12205, Chloris Kastensmidt, with 13 orders
+- EA-14035, Erin Ashbrook, with 13 orders
+- EP-13915, Emily Phan, with 17 orders
+- JE-15745, Joel Eaton, with 13 orders
+- NS-18640, Noel Staavos, with 13 orders
+- PG-18820, Patrick Gardner, with 13 orders
+- SH-19975, Sally Hughsby, with 13 orders
+- ZC-21910, Zuschuss Carroll, with 13 orders"
+without_retry,1,dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,23.2,3,1,"SELECT ROUND(SUM(""profit""), 2) AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.5",,"The total profit for order lines with a discount of 50% or more was:
+-97065.48"
+without_retry,1,dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,20.8,3,1,"SELECT COUNT(*) AS num_orders FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"El número de pedidos que tardaron más de 5 días en ser enviados es de 904.
+
+No hay datos que no cumplan con la consulta."
+with_retry,2,dq01,What were the total sales in 2017?,data_query,data_query,True,True,40.5,4,2,"SELECT SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" WHERE strftime('%Y', o.""order_date"") = '2017'",,"The total sales in 2017 were $73,3215.26.
+
+- total_sales: $73,3215.26"
+with_retry,2,dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,15.2,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment"" ORDER BY num_customers DESC",,"La respuesta es la siguiente:
+
+- Segmento Consumer: 409 clientes
+- Segmento Corporate: 236 clientes
+- Segmento Home Office: 148 clientes"
+with_retry,2,dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,28.5,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers, total_profit: $55,617.82
+- sub_category: Phones, total_profit: $44,515.73
+- sub_category: Accessories, total_profit: $41,936.64"
+with_retry,2,dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,20.0,3,1,"SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region""",,"The SQL query executed correctly and returned the expected results. Here are the orders shipped with Same Day in each region:
+- Central: 62 orders
+- East: 74 orders
+- South: 39 orders
+- West: 89 orders"
+with_retry,2,dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,32.9,3,1,"SELECT p.""product_name"", SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"La mayor venta en la categoría de tecnología fue el producto Canon imageCLASS 2200 Advanced Copier, con ventas totales de $61,599.82.
+
+- Canon imageCLASS 2200 Advanced Copier"
+with_retry,2,dq06,How many orders were placed in each year?,data_query,data_query,True,True,22.8,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"The orders were distributed across these years with the following number of orders:
+- 2014: 969 orders
+- 2015: 1038 orders
+- 2016: 1315 orders
+- 2017: 1687 orders"
+with_retry,2,dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,32.4,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""orders"" o JOIN ""order_items"" oi ON o.""order_id"" = oi.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City: 256368.16 USD
+- Los Angeles: 175851.34 USD
+- Seattle: 119540.74 USD
+- San Francisco: 112669.09 USD
+- Philadelphia: 109077.01 USD"
+with_retry,2,dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,32.1,3,1,"SELECT c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are:
+- Chloris Kastensmidt with 13 orders
+- Erin Ashbrook with 13 orders
+- Emily Phan with 17 orders
+- Joel Eaton with 13 orders
+- Noel Staavos with 13 orders
+- Patrick Gardner with 13 orders
+- Sally Hughsby with 13 orders
+- Zuschuss Carroll with 13 orders"
+with_retry,2,dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,19.9,3,1,"SELECT ROUND(SUM(""profit""), 2) AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.5",,"The total profit of order lines with a 50% or more discount was -97065.48 dollars.
+
+-97065.48"
+with_retry,2,dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,19.5,3,1,"SELECT COUNT(*) AS orders_over_5_days FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"El número de pedidos que tardaron más de 5 días en enviarse es de 904.
+
+La respuesta fue directa a la pregunta hecha. No hubo errores en la ejecución de la consulta."
+without_retry,2,dq01,What were the total sales in 2017?,data_query,data_query,True,True,26.6,3,1,"SELECT ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" WHERE strftime('%Y', o.""order_date"") = '2017'",,"The total sales in 2017 were $73,3215.26.
+
+- total_sales: 733215.26"
+without_retry,2,dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,15.6,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment""",,"El resultado muestra cuántos clientes hay en cada segmento de la siguiente manera:
+
+- Consumer: 409 clientes
+- Corporate: 236 clientes
+- Home Office: 148 clientes"
+without_retry,2,dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,28.1,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers with a total profit of $55,617.82
+- sub_category: Phones with a total profit of $44,515.73
+- sub_category: Accessories with a total profit of $41,936.64"
+without_retry,2,dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,19.6,3,1,"SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region""",,"The question could not be answered directly with the provided SQL query and result. The SQL query attempted to count orders shipped on the same day by region, but the result does not include the region column. Please rephrase your question to include the region column in the SQL query."
+without_retry,2,dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,28.5,3,1,"SELECT p.""product_name"", SUM(oi.""sales"") AS total_sales FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"La mayor venta en la categoría de tecnología fue el producto Canon imageCLASS 2200 Advanced Copier, con ventas totales de $61,599.82.
+
+- Canon imageCLASS 2200 Advanced Copier"
+without_retry,2,dq06,How many orders were placed in each year?,data_query,data_query,True,True,20.7,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"There were orders placed in each of the following years:
+
+- 2014: 969 orders
+- 2015: 1038 orders
+- 2016: 1315 orders
+- 2017: 1687 orders"
+without_retry,2,dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,34.3,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City: 256368.16 dólares
+- Los Angeles: 175851.34 dólares
+- Seattle: 119540.74 dólares
+- San Francisco: 112669.09 dólares
+- Philadelphia: 109077.01 dólares"
+without_retry,2,dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,33.4,3,1,"SELECT c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are:
+- Chloris Kastensmidt with 13 orders
+- Erin Ashbrook with 13 orders
+- Emily Phan with 17 orders
+- Joel Eaton with 13 orders
+- Noel Staavos with 13 orders
+- Patrick Gardner with 13 orders
+- Sally Hughsby with 13 orders
+- Zuschuss Carroll with 13 orders"
+without_retry,2,dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,19.8,3,1,"SELECT SUM(""profit"") AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.5",,"The total profit of order lines with a discount of 50% or more was -97065.48.
+
+-"
+without_retry,2,dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,16.9,3,1,"SELECT COUNT(*) AS num_orders FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"El número de pedidos que tardaron más de 5 días en enviarse es de 904.
+
+No hay datos que no cumplan con la consulta."
+with_retry,3,dq01,What were the total sales in 2017?,data_query,data_query,True,True,22.1,3,1,"SELECT SUM(""sales"") AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" WHERE strftime('%Y', o.""order_date"") = '2017'",,"The total sales in 2017 were $733,215.26.
+
+- total_sales: $733,215.26"
+with_retry,3,dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,15.6,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment"" ORDER BY num_customers DESC",,"La respuesta al número de clientes en cada segmento es la siguiente:
+
+- Consumer: 409 clientes
+- Corporate: 236 clientes
+- Home Office: 148 clientes"
+with_retry,3,dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,27.6,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers with a total profit of $55,617.82
+- sub_category: Phones with a total profit of $44,515.73
+- sub_category: Accessories with a total profit of $41,936.64"
+with_retry,3,dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,20.7,3,1,"SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region"" ORDER BY num_orders",,"The question could not be answered with the provided SQL query and result. The SQL query used a column name ""ship_mode"" which was not found in the orders table. Please check the column name and try again. Here is an improved query you could use:
+
+SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region"" ORDER BY num_orders"
+with_retry,3,dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,32.3,3,1,"SELECT p.""product_name"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"El producto que tuvo las mayores ventas en la categoría tecnología fue la Canon imageCLASS 2200 Advanced Copier con ventas totales de $61599.82.
+
+- Canon imageCLASS 2200 Advanced Copier"
+with_retry,3,dq06,How many orders were placed in each year?,data_query,data_query,True,True,24.1,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"The orders placed in each year are as follows:
+- In 2014, there were 969 orders.
+- In 2015, there were 1038 orders.
+- In 2016, there were 1315 orders.
+- In 2017, there were 1687 orders."
+with_retry,3,dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,37.7,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""orders"" o ON oi.""order_id"" = o.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City con ventas totales de 256368.16 USD
+- Los Ángeles con ventas totales de 175851.34 USD
+- Seattle con ventas totales de 119540.74 USD
+- San Francisco con ventas totales de 112669.09 USD
+- Filadelfia con ventas totales de 109077.01 USD"
+with_retry,3,dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,36.7,3,1,"SELECT c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are:
+- Chloris Kastensmidt with 13 orders
+- Erin Ashbrook with 13 orders
+- Emily Phan with 17 orders
+- Joel Eaton with 13 orders
+- Noel Staavos with 13 orders
+- Patrick Gardner with 13 orders
+- Sally Hughsby with 13 orders
+- Zuschuss Carroll with 13 orders"
+with_retry,3,dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,20.9,3,1,"SELECT SUM(""profit"") AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.50",,"The total profit of order lines with a discount of 50% or more was -97065.48 dollars.
+
+-97065.48"
+with_retry,3,dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,21.7,3,1,"SELECT COUNT(*) AS orders_late FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"El número de pedidos que tardaron más de 5 días en enviarse es de 904.
+
+-"
+without_retry,3,dq01,What were the total sales in 2017?,data_query,data_query,True,False,28.2,3,1,"SELECT ROUND(SUM(""sales""), 2) AS total_sales FROM ""order_items"" WHERE strftime('%Y', ""order_date"") = '2017'","rows differ: expected 1 rows, got no rows (query failed)","No data matched the question. It seems there was an error in the SQL query. The error message indicates that there is no column named ""order_date"" in the ""order_items"" table. Please use a string literal for the date format. The correct query should look like this:
+
+```sql
+SELECT ROUND(SUM(amount), 2) AS total_sales 
+FROM order_items 
+WHERE strftime('%Y', order_date) = '2017'
+```"
+without_retry,3,dq02,¿Cuántos clientes hay en cada segmento?,data_query,data_query,True,True,18.2,3,1,"SELECT ""segment"", COUNT(*) AS num_customers FROM ""customers"" GROUP BY ""segment""",,"Los clientes se dividen en los siguientes segmentos:
+
+- Consumer: 409 clientes
+- Corporate: 236 clientes
+- Home Office: 148 clientes"
+without_retry,3,dq03,Which 3 sub-categories have the highest total profit?,data_query,data_query,True,True,33.0,3,1,"SELECT p.""sub_category"", ROUND(SUM(oi.""profit""), 2) AS total_profit FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" GROUP BY p.""sub_category"" ORDER BY total_profit DESC LIMIT 3",,"The top 3 sub-categories by total profit are:
+- sub_category: Copiers with a total profit of $55,617.82
+- sub_category: Phones with a total profit of $44,515.73
+- sub_category: Accessories with a total profit of $41,936.64"
+without_retry,3,dq04,How many orders were shipped with Same Day in each region?,data_query,data_query,True,True,21.9,3,1,"SELECT ""region"", COUNT(*) AS num_orders FROM ""orders"" WHERE ""ship_mode"" = 'Same Day' GROUP BY ""region""",,"The SQL query was successfully executed and returned the following results:
+- Central: 62 orders
+- East: 74 orders
+- South: 39 orders
+- West: 89 orders"
+without_retry,3,dq05,¿Qué producto tuvo las mayores ventas en la categoría tecnología?,data_query,data_query,True,True,35.3,3,1,"SELECT p.""product_name"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""order_items"" oi JOIN ""products"" p ON oi.""product_key"" = p.""product_key"" WHERE p.""category"" = 'Technology' GROUP BY p.""product_key"", p.""product_name"" ORDER BY total_sales DESC LIMIT 1",,"El producto que tuvo las mayores ventas en la categoría tecnología fue el Canon imageCLASS 2200 Advanced Copier, con ventas totales de $61599.82.
+
+- Canon imageCLASS 2200 Advanced Copier"
+without_retry,3,dq06,How many orders were placed in each year?,data_query,data_query,True,True,26.1,3,1,"SELECT strftime('%Y', ""order_date"") AS year, COUNT(*) AS num_orders FROM ""orders"" GROUP BY year ORDER BY year",,"The question could not be answered directly with the provided SQL query and result. However, based on the result rows, here is the answer:
+
+- In 2014, there were 969 orders.
+- In 2015, there were 1038 orders.
+- In 2016, there were 1315 orders.
+- In 2017, there were 1687 orders."
+without_retry,3,dq07,¿Cuáles son las 5 ciudades con más ventas?,data_query,data_query,True,True,35.0,3,1,"SELECT o.""city"", ROUND(SUM(oi.""sales""), 2) AS total_sales FROM ""orders"" o JOIN ""order_items"" oi ON o.""order_id"" = oi.""order_id"" GROUP BY o.""city"" ORDER BY total_sales DESC LIMIT 5",,"Las 5 ciudades con más ventas son:
+
+- New York City: 256368.16 USD
+- Los Angeles: 175851.34 USD
+- Seattle: 119540.74 USD
+- San Francisco: 112669.09 USD
+- Philadelphia: 109077.01 USD"
+without_retry,3,dq08,Which customers placed more than 12 orders?,data_query,data_query,True,True,38.2,3,1,"SELECT c.""customer_name"", COUNT(o.""order_id"") AS num_orders FROM ""customers"" c JOIN ""orders"" o ON c.""customer_id"" = o.""customer_id"" GROUP BY c.""customer_id"", c.""customer_name"" HAVING num_orders > 12",,"The customers who placed more than 12 orders are as follows:
+
+- customer_name: Chloris Kastensmidt, num_orders: 13
+- customer_name: Erin Ashbrook, num_orders: 13
+- customer_name: Emily Phan, num_orders: 17
+- customer_name: Joel Eaton, num_orders: 13
+- customer_name: Noel Staavos, num_orders: 13
+- customer_name: Patrick Gardner, num_orders: 13
+- customer_name: Sally Hughsby, num_orders: 13
+- customer_name: Zuschuss Carroll, num_orders: 13"
+without_retry,3,dq09,What was the total profit of order lines with a discount of 50% or more?,data_query,data_query,True,True,16.5,3,1,"SELECT SUM(""profit"") AS total_profit FROM ""order_items"" WHERE ""discount"" >= 0.5",,"The total profit for order lines with a discount of 50% or more was a loss of $97,065.48.
+
+-"
+without_retry,3,dq10,¿Cuántos pedidos tardaron más de 5 días en enviarse?,data_query,data_query,True,True,17.5,3,1,"SELECT COUNT(*) AS orders_late FROM ""orders"" WHERE julianday(""ship_date"") - julianday(""order_date"") > 5",,"El número de pedidos que tardaron más de 5 días en enviarse es de 904.
+
+No hay sugerencias específicas de ordenes que se pueden mostrar aquí."

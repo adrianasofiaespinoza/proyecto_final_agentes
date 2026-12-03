@@ -225,3 +225,25 @@ Log of AI tools used during the project, as required by the course.
 - **Files:** `eval/test_cases.json`, `eval/results/eval.csv`, `docs/failure_case.md`,
   `docs/ai_usage_log.md`
 - **What we changed:** We asked to run the test cases. Team decision: document the two failures in `docs/failure_case.md` instead of fixing them.
+
+---
+
+## 2026-12-03 — Experiments E1–E3 on Superstore
+
+- **Tool used:** Claude Code (coding assistant)
+- **What was produced:**
+  - Ran `python eval/run_experiments.py e1 e2 e3 e3_creative`; new CSVs in `eval/results/`
+    (`e1_sql_configs.csv`, `e2_router.csv`, `e3_retry.csv`, `e3_retry_creative.csv`).
+  - `eval/experiments.ipynb`: executed so the tables are saved; the E3 creative note now says
+    that one case needed a retry with the normal config.
+  - `README.md`: experiment results table.
+- **Results:**
+  - E1: deterministic 100% accuracy and same SQL in 10/10 cases; balanced 97% and 4/10;
+    creative 97% and 2/10.
+  - E2: zero-shot 95% (one data question routed to report), few-shot 100%,
+    chain-of-thought 100%; about 1.8–1.9 s per question.
+  - E3: with retry 100%, without retry 90%. In dq01 the first query filtered "order_date"
+    in "order_items" without joining "orders"; the retry added the join.
+  - E3 creative (3 runs): with retry 100%, without retry 97%.
+- **Files:** `eval/results/*.csv`, `eval/experiments.ipynb`, `README.md`, `docs/ai_usage_log.md`
+- **What we changed:** We asked to run the experiments again on Superstore for the presentation.

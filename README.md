@@ -140,6 +140,15 @@ Last run (2026-12-01): 18 / 20 correct (data_query 10/10, concept 4/5, report 4/
 20 / 20, 28.5 s and 2.5 LLM calls per question on average. Failures are described in
 `docs/failure_case.md`.
 
+Experiments (2026-12-03, Superstore):
+
+| Experiment | Result |
+|---|---|
+| E1 SQL configs (10 cases x 3 runs) | deterministic 100% (same SQL 10/10), balanced 97% (4/10), creative 97% (2/10) |
+| E2 router prompt (20 cases) | zero-shot 95%, few-shot 100%, chain-of-thought 100% (about 1.8–1.9 s each) |
+| E3 retry loop (10 cases) | with retry 100%, without retry 90% (one query fixed on the 2nd attempt) |
+| E3 with creative SQL config (x 3 runs) | with retry 100%, without retry 97% |
+
 ## Limitations
 
 - Small models (3B) can misread numbers in the report summary or translate column names in
