@@ -237,6 +237,7 @@ Log of AI tools used during the project, as required by the course.
   - `eval/experiments.ipynb`: executed so the tables are saved; the E3 creative note now says
     that one case needed a retry with the normal config.
   - `README.md`: experiment results table.
+  - `eval/experiments.ipynb`: "Conclusions" section written from the results.
 - **Results:**
   - E1: deterministic 100% accuracy and same SQL in 10/10 cases; balanced 97% and 4/10;
     creative 97% and 2/10.
@@ -246,4 +247,4 @@ Log of AI tools used during the project, as required by the course.
     in "order_items" without joining "orders"; the retry added the join.
   - E3 creative (3 runs): with retry 100%, without retry 97%.
 - **Files:** `eval/results/*.csv`, `eval/experiments.ipynb`, `README.md`, `docs/ai_usage_log.md`
-- **What we changed:** We asked to run the experiments again on Superstore for the presentation.
+- **What we changed:** We asked to run the experiments again on Superstore for the presentation, and to write the notebook conclusions from the results.
